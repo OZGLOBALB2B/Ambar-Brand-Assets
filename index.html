@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambar | Brand Guideline</title>
+<meta name="claude:search" content="Ambar's digital brand guideline: a bilingual Hebrew and English brand book with a side menu. Browse the logo family, colors, Almoni typography, icon sets, the brand promise, brand imagery, the farm-line graphic element and presentation templates, and download the files. Green and yellow agricultural look with sunflower, wheat and corn photography.">
+<style>
+@font-face{font-family:Almoni;src:url(assets/fonts/almoni-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Almoni;src:url(assets/fonts/almoni-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Almoni;src:url(assets/fonts/almoni-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Almoni Tzar";src:url(assets/fonts/almoni-tzar-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Almoni Tzar";src:url(assets/fonts/almoni-tzar-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Almoni Tzar";src:url(assets/fonts/almoni-tzar-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--y:#FFCD00;--g:#008248;--dg:#003C23;--lg:#82BE50;--ly:#FAF0AA;
+--bg:light-dark(#ffffff,#0a2419);--soft:light-dark(#f6f5ee,#10301f);--ink:light-dark(#0d2a1c,#f2f0e4);--mute:light-dark(#4d6156,#b7c2b8);--line:light-dark(#e2e4dc,#24452f);--head:light-dark(#008248,#9fd46f);
+--side:300px;--f:Almoni,"Arial Hebrew",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0}
+p{margin:0 0 .8em;max-width:62ch}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+.farm{background:var(--c,var(--dg));-webkit-mask:url(assets/graphic/farm-a.png) right bottom/auto 100% repeat-x;mask:url(assets/graphic/farm-a.png) right bottom/auto 100% repeat-x;height:var(--h,64px)}
+.farm.b{-webkit-mask-image:url(assets/graphic/farm-b.png);mask-image:url(assets/graphic/farm-b.png)}
+.farm.t{-webkit-mask-image:url(assets/graphic/farm-thin-a.png);mask-image:url(assets/graphic/farm-thin-a.png)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.side{position:fixed;inset-block:0;inset-inline-start:0;width:var(--side);background:var(--dg);color:#fff;display:flex;flex-direction:column;z-index:20}
+.side .brand{padding:32px 28px 20px}
+.side .brand img{height:44px;width:auto}
+.side .brand small{display:block;margin-top:12px;color:var(--lg);font-size:15px;letter-spacing:.02em}
+.lang{display:flex;gap:6px;margin:0 28px 18px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;width:max-content}
+.lang button{border:0;background:none;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:15px;min-height:36px;color:#dfe8df}
+.lang button[aria-pressed=true]{background:var(--y);color:var(--dg);font-weight:700}
+.nav{flex:1;overflow:auto;padding:6px 16px 16px}
+.nav a{display:flex;align-items:center;gap:12px;text-decoration:none;padding:10px 12px;border-radius:10px;color:#dbe6dc;font-size:18px}
+.nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav a span{font-size:13px;color:var(--lg);min-width:1.4em}
+.nav a.on{color:var(--y);background:rgba(255,205,0,.08)}
+.side .farm{--c:var(--lg);--h:46px;opacity:.9}
+.top{display:none}
+main{margin-inline-start:var(--side)}
+@media(max-width:900px){
+ .side{transform:translateX(var(--off,100%));transition:transform .25s;width:min(86vw,320px)}
+ [dir=ltr] .side{--off:-100%}
+ body.open .side{transform:none}
+ body.open::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15}
+ .top{display:flex;position:sticky;top:0;z-index:10;align-items:center;justify-content:space-between;gap:12px;background:var(--dg);padding:10px 16px}
+ .top img{height:30px;width:auto}
+ .top button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+ main{margin:0}
+}
+</style>
+<header class="top">
+ <img class="lg-he" src="assets/logos/ambar-he-h-white.svg" alt="אמבר">
+ <img class="lg-en" src="assets/logos/ambar-en-h-white.svg" alt="Ambar" hidden>
+ <div style="display:flex;gap:8px"><button id="langTop" data-lang="en" lang="en">English</button><button id="menuBtn" aria-controls="side" aria-expanded="false"><span data-t="menu">תפריט</span></button></div>
+</header>
+<aside class="side" id="side">
+ <div class="brand">
+  <img class="lg-he" src="assets/logos/ambar-he-h-white.svg" alt="אמבר">
+  <img class="lg-en" src="assets/logos/ambar-en-h-white.svg" alt="Ambar" hidden>
+  <small data-t="sideSub">ספר מותג דיגיטלי</small>
+ </div>
+ <div class="lang" role="group" aria-label="Language">
+  <button data-lang="he" aria-pressed="true">עברית</button>
+  <button data-lang="en" aria-pressed="false">English</button>
+ </div>
+ <nav class="nav" id="nav"></nav>
+ <div class="farm"></div>
+</aside>
+
+<main>
+
+<style>
+.hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:center;background:var(--y);overflow:hidden;color:var(--dg)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,205,0,0) 18%,rgba(255,205,0,.85) 45%,var(--y) 60%),url(assets/img/sunflower.jpg) left center/auto 100% no-repeat;transform:scaleX(-1)}
+.hero .in{position:relative;padding:72px clamp(20px,5vw,72px);display:grid;justify-items:left;text-align:start;gap:28px}
+.hero .promise{width:min(520px,80vw);--pa:var(--dg);--pb:var(--g)}
+.hero h1{font-size:clamp(56px,9vw,128px);font-weight:700;line-height:.82;width:min-content;color:var(--dg)}
+.hero h1 b{color:var(--g)}
+.hero p{font-size:20px;max-width:34ch;margin:0}
+.hero .logo{height:clamp(36px,4vw,52px);width:auto;margin-bottom:clamp(24px,4vw,56px)}
+@media(max-width:700px){.hero::before{background:linear-gradient(180deg,rgba(255,205,0,.25),var(--y) 55%),url(assets/img/sunflower.jpg) 20% center/auto 100% no-repeat}.hero .in{justify-items:start;align-self:end;padding-bottom:120px}}
+</style>
+<section class="hero" id="cover">
+ <div class="in">
+  <img class="logo lg-he" src="assets/logos/ambar-he-h-dark.svg" alt="אמבר">
+  <img class="logo lg-en" src="assets/logos/ambar-en-h-dark.svg" alt="Ambar" hidden>
+  <h1><span data-t="heroTitle">ספר המותג</span></h1>
+  <p data-t="heroLead">כל מה שצריך כדי לעבוד עם המותג אמבר: לוגו, צבעים, טיפוגרפיה, אייקונים, תמונות, תבניות מצגת וקבצים להורדה.</p>
+ </div>
+</section>
+
+<style>
+.sec{padding:0 0 88px}
+.sec{background:var(--bg)}
+.sec.tint{background:light-dark(#f1f7ea,#0f2c1e)}
+.sec:not(.tint)+.sec:not(.tint){border-top:1px solid var(--line)}
+.band{background:none;color:var(--ink);padding:72px clamp(20px,5vw,72px) 0;position:relative}
+.band h2{color:light-dark(var(--dg),var(--lg))}
+.band p{color:var(--mute)}
+.band h2{font-size:clamp(36px,5vw,56px)}
+.band p{font-size:20px;margin:14px 0 0;max-width:56ch}
+.band .farm{display:none}
+.wrap{padding:48px clamp(20px,5vw,72px) 0;max-width:1320px}
+.wrap>h3,.sub{font-size:26px;color:var(--head);margin:48px 0 8px}
+.wrap>h3:first-child{margin-top:0}
+.lead{color:var(--mute);font-size:18px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min,240px)),1fr))}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.pad{padding:18px 20px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.dl{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--g);color:#fff;text-decoration:none;font-size:15px;font-weight:700;border:0;cursor:pointer}
+.dl:hover{background:var(--dg)}
+.dl.ghost{background:none;color:var(--head);border:1.5px solid currentColor}
+.dl svg{width:16px;height:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.tabs button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--dg);border-color:var(--dg);color:var(--y);font-weight:700}
+.note{background:var(--soft);border-inline-start:4px solid var(--y);padding:14px 18px;border-radius:10px;font-size:16px;color:var(--mute);max-width:72ch}
+</style>
+
+<section class="sec" id="logo">
+ <div class="band"><h2 data-t="logoT">לוגו</h2><p data-t="logoL">הלוגו של אמבר בנוי משני חלקים: הסמל, שנולד משלושת הסילואים, ושם החברה. הלוגו קיים בעברית ובאנגלית, בתצורה אופקית ואנכית.</p><div class="farm"></div></div>
+ <div class="wrap">
+  <h3 data-t="markT">הסמל: מהסילו לסמל</h3>
+  <p class="lead" data-t="markL">שלושת הסילואים, מבנה מוכר בכל משק, הפכו לצורה גרפית פשוטה ומשם לסמל. הקווים האלכסוניים נותנים לו תנועה וכיוון קדימה.</p>
+  <div class="card" style="margin-top:18px"><img src="assets/img/logomark-story.png" alt="" style="width:100%;padding:24px"></div>
+
+  <h3 data-t="primT">הלוגו הראשי</h3>
+  <style>
+   .hero-logos{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+   .hero-logos .card{display:grid;place-items:center;padding:clamp(28px,5vw,64px);min-height:260px}
+   .hero-logos .cap{align-self:end;justify-self:start;font-size:15px;color:var(--mute);margin-top:18px}
+   @media(max-width:700px){.hero-logos{grid-template-columns:1fr}}
+  </style>
+  <div class="hero-logos" id="primLogos"></div>
+
+  <h3 data-t="consT">בניית הלוגו</h3>
+  <p class="lead" data-t="consL">הלוגו בנוי על גריד של קווים אופקיים וזוויות אלכסוניות זהות בין האותיות לסמל. אין לשנות את היחסים בין החלקים.</p>
+  <div class="card pad" style="margin-top:18px;background:#fff"><img src="assets/img/construction.svg" alt="" style="width:100%"></div>
+
+  <h3 data-t="libT">ספריית הלוגו וגרסאות צבע</h3>
+  <p class="lead" data-t="libL">בחרו תצורה. כל גרסה זמינה להורדה כ-SVG לעבודה דיגיטלית וכ-PNG שקוף. קבצי ה-AI המקוריים (כולל CMYK לדפוס) נמצאים בחבילות ההורדה.</p>
+  <div class="tabs" id="logoTabs" role="tablist"></div>
+  <style>
+   .lv .stage{height:200px;display:grid;place-items:center;padding:28px}
+   .lv .stage img{max-height:100%;width:auto;max-width:100%}
+   .lv .pad{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+   .lv b{font-size:17px}
+  </style>
+  <div class="grid lv" id="logoGrid" style="--min:260px"></div>
+  <div class="btns" style="margin-top:22px" id="logoPacks"></div>
+ </div>
+</section>
+
+<section class="sec" id="colors">
+ <div class="band"><h2 data-t="colT">צבעים</h2><p data-t="colL">הפלטה של אמבר לקוחה מהשדה: צהוב של חמניות ותירס, ירוק של שדות ומרעה. צהוב וירוק הם הצבעים הראשיים, ושלושה צבעים משניים משלימים אותם.</p><div class="farm"></div></div>
+ <div class="wrap">
+  <style>
+   .ov{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);max-width:540px;margin:8px auto 0}
+   .ov .sq{border-radius:clamp(16px,2.4vw,26px);aspect-ratio:1;display:grid;place-items:center;text-align:center;font-size:clamp(14px,1.6vw,19px);line-height:1.15;padding:8px}
+   .ov .big{grid-column:span 3}
+   .ov .sm{grid-column:span 2;display:grid;gap:10px;justify-items:center;text-align:center;font-size:14px;line-height:1.2;color:var(--ink)}
+   .ov .sm .sq{width:100%}
+   .specs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);margin-top:28px}
+   .specs .sq{aspect-ratio:1;border-radius:clamp(18px,2vw,30px)}
+   .specs ul{list-style:none;margin:22px 0 0;padding:0;border-top:2px dotted var(--lg)}
+   .specs li{border-bottom:2px dotted var(--lg)}
+   .specs button{all:unset;box-sizing:border-box;display:flex;gap:4px 8px;justify-content:space-between;flex-wrap:wrap;width:100%;padding:10px 0;font-size:clamp(13px,1.05vw,16px);white-space:nowrap;cursor:copy;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+   .specs button:hover{color:var(--head)}
+   .specs button:focus-visible{outline:3px solid var(--y)}
+   .specs button span{flex:none}
+   .specs li:nth-child(1) button,.specs li:nth-child(4) button{justify-content:flex-start}
+   .copyhint{font-size:15px;color:var(--mute);margin-top:14px}
+   @media(max-width:900px){.specs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+   @media(max-width:560px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+  <div class="ov" id="colOv" dir="ltr"></div>
+  <h3 data-t="colSpecT">ערכי צבע</h3>
+  <div class="specs" id="colSpecs" dir="ltr"></div>
+  <p class="copyhint" data-t="colCopy">לחיצה על שורה מעתיקה את הערך.</p>
+  <h3 data-t="colUseT">שילובים מומלצים</h3>
+  <p class="lead" data-t="colUseL">הלוגו והטקסט מופיעים על רקעים מתוך הפלטה בלבד. אלה השילובים שבהם משתמש ספר המותג:</p>
+  <style>
+   .pairs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));margin-top:16px}
+   .pairs div{border-radius:14px;padding:22px 18px;font-weight:700;font-size:24px;min-height:110px;display:flex;align-items:flex-end;border:1px solid var(--line)}
+  </style>
+  <div class="pairs" id="pairs"></div>
+ </div>
+</section>
+
+<section class="sec" id="typography">
+ <div class="band"><h2 data-t="typT">טיפוגרפיה</h2><p data-t="typL">הפונט של אמבר הוא אלמוני (Almoni ML v5 AAA) של הפונטיה אלף-אלף-אלף. הוא משמש גם לעברית וגם לאנגלית, ויוצר שפה אחידה בין השפות.</p><div class="farm"></div></div>
+ <div class="wrap">
+  <style>
+   .spec{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+   .spec .big{background:var(--dg);color:var(--y);border-radius:18px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;min-height:340px}
+   .spec .big .g{font-size:clamp(96px,13vw,180px);line-height:.9;font-weight:700}
+   .spec .big .n{color:#fff;font-size:22px}
+   .spec .abc{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,36px);font-size:30px;line-height:1.35;word-break:break-word}
+   .spec .abc div+div{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+   .wts{margin-top:18px;display:grid;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+   .wt{display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:22px 24px;align-items:baseline}
+   .wt+.wt{border-top:1px solid var(--line)}
+   .wt .k{color:var(--mute);font-size:15px}
+   .wt .k b{display:block;color:var(--ink);font-size:20px}
+   .wt .en{direction:ltr;text-align:left}
+   .scale{display:grid;gap:18px;margin-top:18px}
+   .scale>div{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:16px}
+   .scale .k{color:var(--mute);font-size:15px}
+   @media(max-width:800px){.spec{grid-template-columns:1fr}.wt{grid-template-columns:1fr;gap:6px}.scale>div{grid-template-columns:1fr;gap:4px}}
+  </style>
+  <div class="spec">
+   <div class="big"><div class="g">אב Aa</div><div class="n">Almoni ML v5 AAA<br><span style="color:var(--lg)" data-t="typFam">עברית ואנגלית · Light, Regular, Bold</span></div></div>
+   <div class="abc">
+    <div style="font-weight:700">אבגדהוזחטיכלמנסעפצקרשת</div>
+    <div style="direction:ltr;text-align:left">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz</div>
+    <div style="direction:ltr;text-align:left;font-weight:300">0123456789 ₪ % &amp; ? !</div>
+   </div>
+  </div>
+  <h3 data-t="wtT">משקלים</h3>
+  <div class="wts" id="weights"></div>
+  <h3 data-t="hierT">היררכיה</h3>
+  <p class="lead" data-t="hierL">כותרות ב-Bold, טקסט רץ ב-Regular או Light. ספר המותג עצמו משתמש גם במשקלים Medium ו-Black של המשפחה.</p>
+  <div class="scale" id="scale"></div>
+  <h3 data-t="tzarT">אלמוני צר</h3>
+  <p class="lead" data-t="tzarL">גרסה צרה של אלמוני לעברית בלבד, לכותרות ארוכות ולמקומות צפופים. אין בה אותיות לטיניות.</p>
+  <div class="card pad" style="margin-top:14px;font-family:'Almoni Tzar',var(--f);font-size:clamp(30px,4vw,46px);line-height:1.15">
+   <div style="font-weight:700">גדולים גם בפרטים הקטנים</div>
+   <div style="font-weight:400;color:var(--head)">מזון איכותי למשק החי מעל 60 שנה</div>
+   <div style="font-weight:300;color:var(--mute)">אחראים לאיכות, לשירות ולצמיחה</div>
+  </div>
+  <div class="note" style="margin-top:22px"><span data-t="fontNote">הפונט מוגן ברישיון. להזמנת רישיון:</span> <a href="https://alefalefalef.co.il/font/almoni" target="_blank" rel="noopener">alefalefalef.co.il/font/almoni</a></div>
+ </div>
+</section>
+
+<section class="sec tint" id="icons">
+ <div class="band"><h2 data-t="icoT">אייקונים</h2><p data-t="icoL">סגנון קווי בעובי אחיד, פינות מעוגלות, מילוי צהוב וקו ירוק כהה. השיבולת חוזרת כמוטיב בכל המשפחה.</p><div class="farm"></div></div>
+ <div class="wrap">
+  <div class="tabs" id="icoTabs" role="tablist"></div>
+  <div class="tabs" id="icoVars" style="margin-top:-8px"></div>
+  <style>
+   #icoVars{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);margin-top:-6px;max-width:100%}
+   #icoVars button{border:0;background:none;min-height:36px;padding:0 14px;font-size:15px;color:var(--mute)}
+   #icoVars button:hover{color:var(--ink)}
+   #icoVars button[aria-selected=true],#icoVars button[aria-pressed=true]{background:var(--y);color:var(--dg);font-weight:700}
+   .ico{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+   .ico button{border:1px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;padding:14px 10px 12px;display:grid;justify-items:center;gap:6px;color:#0d2a1c}
+   .ico button:hover{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,130,72,.12)}
+   .ico img{width:120px;height:120px}
+   .ico span{font-size:16px;font-weight:700}
+   .ico small{font-size:13px;color:#5b6b61}
+  </style>
+  <p class="lead" data-t="icoHint">לחיצה על אייקון מורידה אותו כ-SVG.</p>
+  <div class="ico" id="icoGrid"></div>
+  <div class="btns" style="margin-top:22px" id="icoPacks"></div>
+ </div>
+</section>
+
+<section class="sec" id="promise">
+ <div class="band"><h2 data-t="proT">הבטחת המותג</h2><p data-t="proL">"גדולים גם בפרטים הקטנים". אמבר היא היצרנית הגדולה בישראל של מזון לבעלי חיים, ועדיין מקפידה על כל פרט: בחומרי הגלם, בתזונה ובשירות.</p><div class="farm"></div></div>
+ <div class="wrap">
+  <style>
+   .pro-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+   .pro-main .card{display:grid;place-items:center;padding:clamp(28px,5vw,64px);min-height:300px}
+   .pro-lock{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:6%;width:100%}
+   .pro-lock img{width:100%;height:auto}
+   .pro4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-radius:18px;overflow:hidden;margin-top:18px}
+   .pro4>div{display:grid;place-items:center;padding:clamp(28px,5vw,56px);min-height:220px}
+   .pro4 .promise{width:min(340px,100%)}
+   .tr{font-size:15px;color:var(--mute);margin-top:12px}
+   @media(max-width:800px){.pro-main,.pro4{grid-template-columns:1fr}}
+  </style>
+  <div class="pro-main">
+   <div class="card" style="background:#fff"><div class="promise" data-svg="assets/promise/promise.svg" style="width:min(400px,100%)"></div></div>
+   <div class="card" style="background:#fff"><div class="pro-lock" dir="ltr"><div class="promise" data-svg="assets/promise/promise.svg"></div><img src="assets/logos/ambar-he-h-full.svg" alt="אמבר"></div></div>
+  </div>
+  <p class="tr" data-t="proTr">ההבטחה קיימת בעברית בלבד.</p>
+  <h3 data-t="proBgT">על רקעים מהפלטה</h3>
+  <div class="pro4">
+   <div style="background:#fff"><div class="promise" data-svg="assets/promise/promise.svg" style="--pa:#008248;--pb:#82BE50"></div></div>
+   <div style="background:#008248"><div class="promise" data-svg="assets/promise/promise.svg" style="--pa:#FFCD00;--pb:#82BE50"></div></div>
+   <div style="background:#003C23"><div class="promise" data-svg="assets/promise/promise.svg" style="--pa:#82BE50;--pb:#008248"></div></div>
+   <div style="background:#FFCD00"><div class="promise" data-svg="assets/promise/promise.svg" style="--pa:#003C23;--pb:#008248"></div></div>
+  </div>
+  <div class="btns" style="margin-top:22px"><a class="dl" data-ic href="assets/downloads/Ambar_Brand_Promise.zip" data-name="Ambar_Brand_Promise.zip"><span data-t="dlPromise">הורדת הבטחת המותג (SVG)</span></a></div>
+ </div>
+</section>
+
+<section class="sec" id="imagery">
+ <div class="band"><h2 data-t="imgT">תמונות מותג</h2><p data-t="imgL">צילומי מאקרו חמים של חמניה, חיטה ותירס, בגוונים של צהוב וזהב. הצילום תמיד בצד אחד, והטקסט על שטח נקי בצד השני.</p><div class="farm"></div></div>
+ <div class="wrap">
+  <style>
+   .bi{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+   .bi>:first-child{grid-column:1/-1}
+   @media(max-width:800px){.bi{grid-template-columns:1fr}}
+   .bi .ban{position:relative;aspect-ratio:2.1/1;border-radius:18px;overflow:hidden;background:var(--y) var(--img) left center/auto 100% no-repeat;display:grid;align-items:center;justify-items:right;padding:0 6%}
+   .bi .ban::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,var(--to) 62%)}
+   .bi .ban>*{position:relative}
+   .bi .ban .stack{display:grid;gap:clamp(10px,2vw,22px);justify-items:right;width:min(40%,420px)}
+   .bi .ban .promise{width:100%;--pa:#003C23;--pb:#008248}
+   .bi .ban img{width:80%;height:auto}
+   .bi .y{--to:#FFCD00}.bi .w{--to:#fff;background-color:#fff}
+   .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+   .photos img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:14px}
+   @media(max-width:700px){.photos{grid-template-columns:1fr}}
+  </style>
+  <h3 data-t="imgYT">צהוב מלא</h3>
+  <div class="bi" id="biY"></div>
+  <h3 data-t="imgWT">מעבר ללבן, עם לוגו</h3>
+  <div class="bi" id="biW"></div>
+  <h3 data-t="imgRawT">הצילומים</h3>
+  <div class="photos"><img src="assets/img/sunflower-1200.jpg" alt=""><img src="assets/img/wheat-1200.jpg" alt=""><img src="assets/img/corn-1200.jpg" alt=""></div>
+  <div class="btns" style="margin-top:22px"><a class="dl" href="assets/downloads/Ambar_Brand_Images.zip" data-name="Ambar_Brand_Images.zip"><span data-t="dlImages">הורדת הצילומים (JPG)</span></a></div>
+ </div>
+</section>
+
+<section class="sec" id="graphic">
+ <div class="band"><h2 data-t="grT">אלמנט גרפי</h2><p data-t="grL">קו הכפר: סילואים, משאית, חציר, טרקטור, בתים ועצים על קווי שדה זורמים. האלמנט יושב בתחתית שקפים, מסמכים ומעטפות, ומספר את סיפור הדרך מהשדה למשק.</p><div class="farm"></div></div>
+ <div class="wrap">
+  <style>
+   .strips{display:grid;gap:14px}
+   .strips>div{border-radius:16px;padding:28px 0 0;overflow:hidden}
+   .strips .farm{--h:clamp(50px,8vw,110px)}
+   .parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px;margin-top:18px}
+   .parts .card{display:grid;place-items:center;height:160px;padding:24px;background:#fff}
+   .parts img{height:100px;width:auto;max-width:100%}
+  </style>
+  <div class="strips">
+   <div style="background:#fff;border:1px solid var(--line)"><div class="farm" style="--c:#008248"></div></div>
+   <div style="background:#008248"><div class="farm b" style="--c:#82BE50"></div></div>
+   <div style="background:#FFCD00"><div class="farm" style="--c:#003C23"></div></div>
+   <div style="background:#003C23"><div class="farm t" style="--c:#82BE50;--h:clamp(28px,4vw,56px)"></div></div>
+  </div>
+  <p class="lead" style="margin-top:16px" data-t="grUse">הקו מופיע בירוק, בירוק כהה או בירוק בהיר, לפי הרקע. גרסה דקה ומופשטת משמשת בתחתית שקפי תוכן.</p>
+  <div class="parts">
+   <div class="card"><img src="assets/graphic/truck.svg" alt=""></div>
+   <div class="card"><img src="assets/graphic/wheat.svg" alt=""></div>
+   <div class="card"><img src="assets/logos/ambar-symbol-green.svg" alt="" style="height:90px"></div>
+  </div>
+  <div class="btns" style="margin-top:22px"><a class="dl" href="assets/downloads/Ambar_Graphic_Elements.zip" data-name="Ambar_Graphic_Elements.zip"><span data-t="dlGraphic">הורדת האלמנטים הגרפיים</span></a></div>
+ </div>
+</section>
+
+<section class="sec tint" id="applications" hidden>
+ <div class="band"><h2 data-t="appT">יישומים</h2><p data-t="appL">איך המותג נראה בעולם: ניירת משרדית, מעטפות, חתימת מייל ושילוט רכבים.</p><div class="farm"></div></div>
+ <div class="wrap">
+  <style>
+   .apps{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+   .apps .card img{width:100%;background:#fff}
+   .apps .wide{grid-column:1/-1}
+   .apps h4{margin:0;font-size:20px}
+   .apps .pad p{margin:4px 0 0;color:var(--mute);font-size:16px}
+   @media(max-width:800px){.apps{grid-template-columns:1fr}}
+  </style>
+  <div class="apps">
+   <div class="card wide"><img src="assets/apps/stationery.jpg" alt=""><div class="pad"><h4 data-t="a1">נייר מכתבים וכרטיסי ביקור</h4><p data-t="a1d">נייר מכתבים A4 (21×29.7 ס״מ) עם קו הכפר בתחתית. כרטיס ביקור דו-צדדי: לבן עם פרטים, וירוק עם הבטחת המותג או לוגו אנגלי.</p></div></div>
+   <div class="card wide"><img src="assets/apps/envelopes.jpg" alt=""><div class="pad"><h4 data-t="a2">מעטפות</h4><p data-t="a2d">שלוש מידות: 11×23, 18×25 ו-24×34 ס״מ. לוגו בפינה העליונה, פרטי קשר וקו הכפר בתחתית.</p></div></div>
+   <div class="card"><img src="assets/apps/email-signature.jpg" alt=""><div class="pad"><h4 data-t="a3">חתימת מייל</h4><p data-t="a3d">שם ותפקיד בירוק, פרטי קשר וכתובת האתר, ולוגו מתחת.</p></div></div>
+   <div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:2px"><img src="assets/apps/car-bright.jpg" alt="" style="aspect-ratio:4/3;object-fit:cover;height:100%"><img src="assets/apps/car-dark.jpg" alt="" style="aspect-ratio:4/3;object-fit:cover;height:100%"></div><div class="pad"><h4 data-t="a4">מדבקת רכב</h4><p data-t="a4d">על רכב בהיר: לוגו בצבעים מלאים. על רכב כהה: גרסה צהובה, ששומרת על ניגודיות.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="presentations">
+ <div class="band"><h2 data-t="pptT">תבניות מצגת</h2><p data-t="pptL">תבניות PowerPoint רשמיות בעברית ובאנגלית: שקפי שער עם תמונות המותג, שקפי תוכן, מפרידי פרקים ושקף סיום.</p><div class="farm"></div></div>
+ <div class="wrap">
+  <style>
+   .ppt{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+   .ppt .cover{aspect-ratio:16/9;width:100%;object-fit:cover;display:block}
+   .ppt .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+   .ppt h4{margin:0;font-size:24px}
+   .ppt small{color:var(--mute);font-size:15px;display:block}
+   .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 18px}
+   .strip img{flex:none;width:180px;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--line);scroll-snap-align:start;object-fit:cover}
+   .tips{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+   .tips .card{padding:20px}
+   .tips b{display:block;font-size:19px;margin-bottom:6px;color:var(--head)}
+   .tips p{font-size:16px;color:var(--mute);margin:0}
+   @media(max-width:900px){.ppt,.tips{grid-template-columns:1fr}}
+  </style>
+  <div class="ppt" id="ppt"></div>
+  <h3 data-t="tipsT">איך עובדים עם התבנית</h3>
+  <div class="tips">
+   <div class="card"><b data-t="t1">העברת שקפים ממצגת ישנה</b><p data-t="t1d">מעתיקים את השקפים, מדביקים בפאנל השקפים שבתבנית, ובוחרים באפשרות ההדבקה "השתמש בערכת הנושא של היעד".</p></div>
+   <div class="card"><b data-t="t2">איפוס עיצוב</b><p data-t="t2d">בוחרים את השקפים שהודבקו, לוחצים קליק ימני ובוחרים "אפס שקף". המבנה מסתדר לפי התבנית, ולפעמים נדרש תיקון ידני קטן.</p></div>
+   <div class="card"><b data-t="t3">אחידות פונט</b><p data-t="t3d">התבניות כתובות ב-Calibri, כדי שיעבדו בכל מחשב. בלשונית "בית" בוחרים "החלף ‹ החלף גופנים" ומחליפים כל פונט אחר ל-Calibri.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="files">
+ <div class="band"><h2 data-t="filT">קבצים להורדה</h2><p data-t="filL">כל הקבצים של המותג במקום אחד.</p><div class="farm"></div></div>
+ <div class="wrap">
+  <style>
+   .files{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+   .files a{display:flex;gap:16px;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg)}
+   .files a:hover{border-color:var(--g)}
+   .files i{flex:none;width:48px;height:48px;border-radius:12px;background:var(--y);display:grid;place-items:center;color:var(--dg);font-style:normal;font-weight:700;font-size:13px}
+   .files b{display:block;font-size:18px}
+   .files small{color:var(--mute);font-size:14px}
+  </style>
+  <div class="files" id="fileList"></div>
+  <p class="note" id="dlNote" hidden style="margin-top:22px" data-t="dlNa">ההורדות זמינות כשפותחים את העמוד ב-Claude.</p>
+ </div>
+</section>
+
+<style>
+footer{background:var(--dg);color:#cfdccf;padding:48px clamp(20px,5vw,72px) 0;margin-inline-start:var(--side)}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:40px;width:auto}
+footer .farm{--c:var(--lg);--h:clamp(44px,6vw,80px);margin-top:36px}
+@media(max-width:900px){footer{margin:0}}
+</style>
+</main>
+<footer>
+ <div class="row">
+  <img class="lg-he" src="assets/logos/ambar-he-h-white.svg" alt="אמבר"><img class="lg-en" src="assets/logos/ambar-en-h-white.svg" alt="Ambar" hidden>
+  <span data-t="foot">ספר המותג של אמבר · 2022</span>
+ </div>
+ <div class="farm b"></div>
+</footer>
+
+<style>
+.toast{position:fixed;bottom:20px;inset-inline-end:20px;background:var(--dg);color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;z-index:40;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
