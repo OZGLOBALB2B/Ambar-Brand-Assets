@@ -123,8 +123,8 @@ const FILES = [
 ];
 
 /* ---------- helpers ---------- */
-const BLOB = {}; // on GitHub Pages the packages are served from assets/downloads
-const dp = (f) => BLOB[f] || 'assets/downloads/' + f;
+const BLOB = {}; // on GitHub Pages the packages are served from downloads
+const dp = (f) => BLOB[f] || 'downloads/' + f;
 const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>';
 const dlBtn = (path, name, label, ghost) => `<a class="dl${ghost ? ' ghost' : ''}" href="${path}" data-name="${name}">${DL_ICON}<span>${label}</span></a>`;
 
@@ -156,15 +156,15 @@ function renderNav() {
 function renderPrimary() {
   const h = lang === 'en' ? 'en' : 'he';
   $('#primLogos').innerHTML = `
-    <div class="card" style="background:#fff"><img src="assets/logos/ambar-${h}-h-full.svg" alt="" style="width:min(520px,100%)"><span class="cap">${lang === 'en' ? 'Horizontal · primary' : 'אופקי · ראשי'}</span></div>
-    <div class="card" style="background:#fff"><img src="assets/logos/ambar-${h}-v-full.svg" alt="" style="height:170px;width:auto"><span class="cap">${lang === 'en' ? 'Vertical' : 'אנכי'}</span></div>`;
+    <div class="card" style="background:#fff"><img src="logos/ambar-${h}-h-full.svg" alt="" style="width:min(520px,100%)"><span class="cap">${lang === 'en' ? 'Horizontal · primary' : 'אופקי · ראשי'}</span></div>
+    <div class="card" style="background:#fff"><img src="logos/ambar-${h}-v-full.svg" alt="" style="height:170px;width:auto"><span class="cap">${lang === 'en' ? 'Vertical' : 'אנכי'}</span></div>`;
 }
 
 let logoFam = 'he-h';
 function renderLogos() {
   $('#logoTabs').innerHTML = LOGO_FAMILIES.map((f) => `<button role="tab" aria-selected="${f.id === logoFam}" data-fam="${f.id}">${L(f)}</button>`).join('');
   $('#logoGrid').innerHTML = LOGO_VARS.map((v) => {
-    const base = `assets/logos/ambar-${logoFam}-${v.id}`;
+    const base = `logos/ambar-${logoFam}-${v.id}`;
     const nm = `Ambar_Logo_${logoFam}_${v.id}`;
     return `<div class="card"><div class="stage" style="background:${v.bg}"><img src="${base}.svg" alt="${L(v)}"></div>
       <div class="pad"><b>${L(v)}</b><div class="btns">${dlBtn(base + '.svg', nm + '.svg', 'SVG', 1)}${dlBtn(base + '.png', nm + '.png', 'PNG', 1)}</div></div></div>`;
@@ -205,7 +205,7 @@ function renderIcons() {
   $('#icoTabs').innerHTML = Object.entries(ICONS).map(([k, s]) => `<button role="tab" aria-selected="${k === icoSet}" data-set="${k}">${L(s)} <small style="opacity:.7">${s.items.length}</small></button>`).join('');
   $('#icoVars').innerHTML = set.vars.map((v) => `<button aria-selected="${v === icoVar}" data-var="${v}">${L(VAR_NAMES[v])}</button>`).join('');
   $('#icoGrid').innerHTML = set.items.map(([id, he, en]) => {
-    const p = `assets/icons/${icoSet}/${id}-${icoVar}.svg`;
+    const p = `icons/${icoSet}/${id}-${icoVar}.svg`;
     return `<button class="dl-ico" data-path="${p}" data-name="Ambar_Icon_${icoSet}_${id}_${icoVar}.svg"><img src="${p}" alt=""><span>${lang === 'en' ? en : he}</span><small>SVG</small></button>`;
   }).join('');
   $('#icoPacks').innerHTML = dlBtn(dp(set.zip), set.zip, (lang === 'en' ? 'Download set: ' : 'הורדת הסט: ') + L(set)) + dlBtn(dp('Ambar_Icons_All.zip'), 'Ambar_Icons_All.zip', lang === 'en' ? 'All icons' : 'כל האייקונים', 1);
@@ -213,14 +213,14 @@ function renderIcons() {
 
 function renderImagery() {
   const logo = lang === 'en' ? 'en' : 'he';
-  $('#biY').innerHTML = PHOTOS.map((p) => `<div class="ban y" style="--img:url(assets/img/${p}-1200.jpg)"><div class="stack"><div class="promise" data-svg="assets/promise/promise.svg"></div></div></div>`).join('');
-  $('#biW').innerHTML = PHOTOS.map((p) => `<div class="ban w" style="--img:url(assets/img/${p}-1200.jpg)"><div class="stack"><div class="promise" data-svg="assets/promise/promise.svg"></div><img src="assets/logos/ambar-${logo}-h-full.svg" alt=""></div></div>`).join('');
+  $('#biY').innerHTML = PHOTOS.map((p) => `<div class="ban y" style="--img:url(img/${p}-1200.jpg)"><div class="stack"><div class="promise" data-svg="promise/promise.svg"></div></div></div>`).join('');
+  $('#biW').innerHTML = PHOTOS.map((p) => `<div class="ban w" style="--img:url(img/${p}-1200.jpg)"><div class="stack"><div class="promise" data-svg="promise/promise.svg"></div><img src="logos/ambar-${logo}-h-full.svg" alt=""></div></div>`).join('');
 }
 
 function renderPPT() {
   $('#ppt').innerHTML = PPT.map((p) => {
-    const thumbs = Array.from({ length: p.n }, (_, i) => `<img src="assets/apps/ppt/${p.l}-${String(i + 1).padStart(2, '0')}.jpg" alt="">`).join('');
-    return `<div class="card"><img class="cover" src="assets/apps/ppt/${p.l}-02.jpg" alt="">
+    const thumbs = Array.from({ length: p.n }, (_, i) => `<img src="apps/ppt/${p.l}-${String(i + 1).padStart(2, '0')}.jpg" alt="">`).join('');
+    return `<div class="card"><img class="cover" src="apps/ppt/${p.l}-02.jpg" alt="">
       <div class="pad meta"><div><h4>${L(p)}</h4><small>${L(p.d)}</small></div>${dlBtn(dp(p.f), p.f, (lang === 'en' ? 'Download ' : 'הורדה ') + p.fmt)}</div>
       <div class="strip" tabindex="0" aria-label="${L(p)}">${thumbs}</div></div>`;
   }).join('');
